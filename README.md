@@ -2,6 +2,8 @@
 
 `OpenTab` ek Chrome new tab extension hai jo Next.js se build hota hai. Repo me source code ke saath ready-to-load extension bundle aur ZIP packages dono included hain.
 
+![OpenTab Preview](public/Image.png)
+
 GitHub repo:
 `https://github.com/Codinghxx/opentab`
 
