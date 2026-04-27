@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## OpenTab
 
-## Getting Started
+`OpenTab` ek Chrome new tab extension hai jo Next.js se build hota hai. Repo me source code ke saath ready-to-load extension bundle aur ZIP packages dono included hain.
 
-First, run the development server:
+GitHub repo:
+`https://github.com/Codinghxx/opentab`
+
+Direct downloads after push:
+
+- `https://github.com/Codinghxx/opentab/blob/master/opentab-extension.zip`
+- `https://github.com/Codinghxx/opentab/blob/master/opentab-release.zip`
+
+## How to Install OpenTab
+
+### Option 1: ZIP se install
+
+1. GitHub se `opentab-extension.zip` ya `opentab-release.zip` download karo
+2. ZIP extract karo
+3. Browser me extensions page kholo
+4. `Developer Mode` enable karo
+5. `Load unpacked` click karo
+6. Extracted folder select karo
+
+### Option 2: Repo clone karke install
+
+1. Repo clone karo
+2. `extension/` folder use karo
+3. Browser me `chrome://extensions` kholo
+4. `Developer Mode` enable karo
+5. `Load unpacked` click karo
+6. Repo ke `extension/` folder ko select karo
+
+## Included Packages
+
+- `extension/`: ready-to-load unpacked Chrome extension
+- `opentab-extension.zip`: packaged extension folder
+- `opentab-release.zip`: release archive
+
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Preview:
+`http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+Build command yeh generate karta hai:
 
-To learn more about Next.js, take a look at the following resources:
+- `out/`: Next static export
+- `extension/`: Chrome CSP-safe packaged extension
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `app/page.tsx`: new tab UI
+- `app/popup/page.tsx`: popup page
+- `components/`: extension UI components
+- `public/manifest.json`: manifest source
+- `scripts/prepare-extension.mjs`: export ko extension bundle me convert karta hai
+- `extension/manifest.json`: final Chrome manifest
 
-## Deploy on Vercel
+## Publish Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- GitHub repo public: `https://github.com/Codinghxx/opentab`
+- Extension assets and ZIP files repo me included hain
+- Latest packaged build ko update karne ke liye `npm run build` run karo
