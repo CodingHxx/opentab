@@ -140,6 +140,20 @@ async function extractInlineScriptsFromHtml(filePath) {
   });
 
   if (mutated) {
+    const polyfillContent = `
+(function() {
+  const originalReplaceState = window.history.replaceState;
+  window.history.replaceState = function(...args) {
+    try { return originalReplaceState.apply(this, args); } catch (e) { console.warn('replaceState blocked', e); }
+  };
+  const originalPushState = window.history.pushState;
+  window.history.pushState = function(...args) {
+    try { return originalPushState.apply(this, args); } catch (e) { console.warn('pushState blocked', e); }
+  };
+})();
+    `.trim();
+    pendingWrites.push(fs.writeFile(path.join(inlineScriptsDir, "history-polyfill.js"), polyfillContent, "utf8"));
+    html = html.replace('<head>', '<head><script src="/assets/inline/history-polyfill.js"></script>');
     await Promise.all(pendingWrites);
     await fs.writeFile(filePath, html, "utf8");
   }
